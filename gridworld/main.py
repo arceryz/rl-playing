@@ -1,5 +1,7 @@
-from gridworld_env import *
 from enum import Enum
+
+from gridworld_env import *
+
 
 def example1():
     a_cell = Pos(1, 0)
@@ -50,15 +52,16 @@ def example1():
                 return 1
         else:
             if s == s2 and r == -1:
-                return 1    
-        
+                return 1
+
         # Anything else.
         return 0
 
     return GridWorld(world_cells, Actions, rewards, dynamics_fn, 0.9)
 
+
 def example2():
-    terminal_cells = [ Pos(0,0), Pos(3,3) ]
+    terminal_cells = [Pos(0, 0), Pos(3, 3)]
     world_cells = []
     for x in range(4):
         for y in range(4):
@@ -83,18 +86,19 @@ def example2():
             else:
                 return 0
 
-        # Steps inside and outside rewarded -1. 
+        # Steps inside and outside rewarded -1.
         if s + a.value in world_cells:
             if s + a.value == s2 and r == -1:
                 return 1
         else:
             if s == s2 and r == -1:
-                return 1    
-        
+                return 1
+
         # Anything else.
         return 0
 
     return GridWorld(world_cells, Actions, rewards, dynamics_fn, 1)
+
 
 def example3():
     """
@@ -131,7 +135,9 @@ def example3():
 
     teleports = {special["A"]: special["a"], special["B"]: special["b"]}
     terminal = special["T"]
-    cell_set = set(world_cells)  # fast "is this land?" checks; a list would be slow here
+    cell_set = set(
+        world_cells
+    )  # fast "is this land?" checks; a list would be slow here
 
     # Debug colors (any pygame color name or (r, g, b) tuple)
     cell_colors = {s: "mediumpurple" for s in teleports}
@@ -167,7 +173,10 @@ def example3():
         step_reward = -10 if s in hazards else -1
         return 1 if s2 == target and r == step_reward else 0
 
-    return GridWorld(world_cells, Actions, rewards, dynamics_fn, 1, cell_colors=cell_colors)
+    return GridWorld(
+        world_cells, Actions, rewards, dynamics_fn, 1, cell_colors=cell_colors
+    )
+
 
 env = example3()
 clock = pygame.time.Clock()
