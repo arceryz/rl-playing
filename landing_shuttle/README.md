@@ -24,9 +24,9 @@ If the episode takes about 1000 steps to reach a high reward, then the discount 
 	- [x] On-policy epsilon-greedy MC control with a Q-table (exploring starts impossible with `reset()`)
 	- [x] Plot learning curve (mean reward per 100 episodes)
 	- [x] Compare bin sizes and against the manual baseline
-    - [ ] Try improving the method so it has a reasonable performance.
+    - [x] Try improving the method so it has a reasonable performance.
 3. **TD methods (bridge)**
-	- [ ] Q-learning / SARSA on the same bins
+	- [x] Q-learning / SARSA on the same bins
 	- [ ] Tile coding instead of plain bins
 4. **DQN**
 	- [ ] Neural network Q(s, a) on the raw 8-float observation
